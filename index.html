@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚩 Red Flag Detector - Tera Katne Wala Hai Kya? 🚩</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="floating-flags" id="floatingFlags"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section"> off , go to 
+                <span class="logo-emoji">🚩</span>
+                <h1 class="title">Red Flag Detector</h1>
+                <span class="logo-emoji">🚩</span>
+            </div>
+            <p class="subtitle">Upload chat screenshot & pata karo... <span class="highlight">Tera katne wala hai ya nahi?</span></p>
+            <p class="tagline">💀 Bhai sach sunne ki tayyari kar pehle 💀</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">📱</div>
+                <h2>Chat Screenshots Daal Idhar 👇</h2>
+                <p>Ek ya multiple screenshots daal - Drag & Drop ya click kar</p>
+                <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                <button class="upload-btn" id="uploadBtn">
+                    <span>📸</span> Screenshots Choose Kar
+                </button>
+                <p class="file-hint">PNG, JPG, JPEG - Max 10MB per image - Multiple select kar sakta hai</p>
+            </div>
+            
+            <!-- Images Preview Gallery -->
+            <div class="preview-container" id="previewContainer" style="display:none;">
+                <div class="preview-header">
+                    <h3>📋 Ye hai teri chats: <span class="img-count" id="imgCount"></span></h3>
+                    <div class="preview-actions">
+                        <button class="add-more-btn" id="addMoreBtn">➕ Aur Daal</button>
+                        <button class="remove-btn" id="removeAllBtn">❌ Sab Hata De</button>
+                    </div>
+                </div>
+                <div class="preview-gallery" id="previewGallery"></div>
+                <button class="analyze-btn" id="analyzeBtn">
+                    🔍 Saari Screenshots Scan Kar - Sach Jaan Le
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section class="loading-section" id="loadingSection" style="display:none;">
+            <div class="loading-content">
+                <div class="scanner-animation">
+                    <div class="scanner-icon">🔬</div>
+                    <div class="scan-line"></div>
+                </div>
+                <h2 class="loading-text" id="loadingText">Chat padh raha hu... ruk ja bhai</h2>
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loadingFill"></div>
+                </div>
+                <p class="loading-subtitle" id="loadingSubtitle">Red flags count ho rahe hai... 🚩</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display:none;">
+            <div class="results-card">
+                <h2 class="results-title" id="resultsTitle">📊 Results Aa Gaye Bhai</h2>
+                
+                <!-- Red Flag Meter -->
+                <div class="meter-container">
+                    <h3>🚩 Red Flag Meter</h3>
+                    <div class="circular-meter" id="redFlagMeter">
+                        <svg viewBox="0 0 200 200">
+                            <circle class="meter-bg" cx="100" cy="100" r="85"/>
+                            <circle class="meter-fill" id="meterFill" cx="100" cy="100" r="85"/>
+                        </svg>
+                        <div class="meter-text">
+                            <span class="meter-value" id="redFlagPercent">0</span>
+                            <span class="meter-label">%</span>
+                        </div>
+                    </div>
+                    <p class="meter-verdict" id="redFlagVerdict"></p>
+                </div>
+
+                <!-- Katne Ka Chance -->
+                <div class="katne-container">
+                    <h3>✂️ Katne Ka Chance</h3>
+                    <div class="katne-bar-container">
+                        <div class="katne-bar">
+                            <div class="katne-fill" id="katneFill"></div>
+                        </div>
+                        <span class="katne-percent" id="katnePercent">0%</span>
+                    </div>
+                    <p class="katne-verdict" id="katneVerdict"></p>
+                </div>
+
+                <!-- Red Flags Found -->
+                <div class="flags-found" id="flagsFound">
+                    <h3>🚩 Red Flags Jo Mile:</h3>
+                    <ul id="flagsList"></ul>
+                </div>
+
+                <!-- Funny Verdict -->
+                <div class="final-verdict" id="finalVerdict">
+                    <div class="verdict-emoji" id="verdictEmoji"></div>
+                    <h2 class="verdict-text" id="verdictText"></h2>
+                    <p class="verdict-advice" id="verdictAdvice"></p>
+                </div>
+
+                <!-- Extracted Text (collapsible) -->
+                <div class="extracted-section">
+                    <button class="toggle-text-btn" id="toggleTextBtn">📝 Extracted Chat Dekh (Debug Mode)</button>
+                    <div class="extracted-text" id="extractedText" style="display:none;"></div>
+                </div>
+
+                <button class="retry-btn" id="retryBtn">🔄 Ek Aur Screenshot Daal - Shayad Ye Wali Sahi Ho</button>
+            </div>
+        </section>
+
+        <!-- Footer (empty) -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
